@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SellitNG – Nigeria's Marketplace</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --green: #00c853; --green-dark: #009624; --black: #080808; --white: #f8f8f4;
+  --gray: #141414; --gray2: #1e1e1e; --gray3: #2a2a2a; --muted: #777; --accent: #ffdd57; --red: #ff5252;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--black);color:var(--white);font-family:'DM Sans',sans-serif;overflow-x:hidden}
+h1,h2,h3,h4,h5,.logo{font-family:'Syne',sans-serif}
+a{text-decoration:none;color:inherit}
+.announce-bar{background:var(--green);color:var(--black);text-align:center;padding:9px;font-size:.82rem;font-weight:600;font-family:'Syne',sans-serif}
+nav{position:sticky;top:0;z-index:200;display:flex;align-items:center;justify-content:space-between;padding:16px 5%;background:rgba(8,8,8,.95);backdrop-filter:blur(16px);border-bottom:1px solid rgba(255,255,255,.07)}
+.logo{font-size:1.55rem;font-weight:800}
+.logo span{color:var(--green)}
+.nav-links{display:flex;gap:28px}
+.nav-links a{color:var(--muted);font-size:.88rem;transition:color .2s;cursor:pointer}
+.nav-links a:hover{color:var(--white)}
+.nav-right{display:flex;gap:10px;align-items:center}
+.btn{padding:9px 20px;border-radius:100px;font-family:'Syne',sans-serif;font-weight:700;font-size:.85rem;cursor:pointer;border:none;transition:all .2s}
+.btn-outline{background:transparent;color:var(--white);border:1px solid rgba(255,255,255,.2)}
+.btn-outline:hover{border-color:var(--white)}
+.btn-green{background:var(--green);color:var(--black)}
+.btn-green:hover{background:var(--green-dark);transform:scale(1.03)}
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer}
+.hamburger span{display:block;width:22px;height:2px;background:var(--white);border-radius:2px}
+.mobile-menu{display:none;flex-direction:column;background:var(--gray);border-bottom:1px solid rgba(255,255,255,.07)}
+.mobile-menu.open{display:flex}
+.mobile-menu a{padding:14px 5%;font-size:.95rem;border-bottom:1px solid rgba(255,255,255,.05);color:var(--muted);cursor:pointer}
+.page{display:none}
+.page.active{display:block}
+.hero{min-height:92vh;display:flex;flex-direction:column;justify-content:center;padding:80px 5% 60px;position:relative;overflow:hidden}
+.hero-bg{position:absolute;inset:0;background:radial-gradient(ellipse 55% 55% at 85% 35%,rgba(0,200,83,.13) 0%,transparent 70%)}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(0,200,83,.1);border:1px solid rgba(0,200,83,.28);color:var(--green);padding:6px 14px;border-radius:100px;font-size:.78rem;font-weight:600;margin-bottom:24px;width:fit-content;animation:fadeUp .6s ease both}
+.badge-dot{width:7px;height:7px;background:var(--green);border-radius:50%;animation:pulse 1.6s infinite}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.35;transform:scale(1.5)}}
+.hero h1{font-size:clamp(2.6rem,6.5vw,5.8rem);font-weight:800;line-height:1.04;letter-spacing:-2px;max-width:720px;position:relative;z-index:1;animation:fadeUp .7s .08s ease both}
+.hero h1 em{color:var(--green);font-style:normal}
+.hero-sub{margin-top:22px;max-width:460px;font-size:1.05rem;color:#999;line-height:1.72;animation:fadeUp .7s .16s ease both;position:relative;z-index:1}
+.search-row{display:flex;margin-top:34px;max-width:540px;width:100%;background:var(--gray2);border:1px solid rgba(255,255,255,.1);border-radius:100px;padding:5px 5px 5px 20px;align-items:center;animation:fadeUp .7s .22s ease both;position:relative;z-index:1}
+.search-row:focus-within{border-color:rgba(0,200,83,.5)}
+.search-row input{flex:1;background:transparent;border:none;outline:none;color:var(--white);font-size:.92rem;font-family:'DM Sans',sans-serif}
+.search-row input::placeholder{color:var(--muted)}
+.search-row button{background:var(--green);color:var(--black);border:none;padding:10px 22px;border-radius:100px;font-family:'Syne',sans-serif;font-weight:700;font-size:.85rem;cursor:pointer}
+.hero-btns{display:flex;gap:12px;margin-top:28px;flex-wrap:wrap;animation:fadeUp .7s .28s ease both;position:relative;z-index:1}
+.hero-stats{display:flex;gap:44px;margin-top:56px;flex-wrap:wrap;animation:fadeUp .7s .35s ease both;position:relative;z-index:1}
+.stat-num{font-family:'Syne',sans-serif;font-size:1.9rem;font-weight:800}
+.stat-label{font-size:.78rem;color:var(--muted);margin-top:2px}
+@keyframes fadeUp{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
+.trust-bar{display:flex;align-items:center;justify-content:center;gap:32px;flex-wrap:wrap;padding:20px 5%;border-top:1px solid rgba(255,255,255,.05);border-bottom:1px solid rgba(255,255,255,.05);background:var(--gray)}
+.trust-item{display:flex;align-items:center;gap:8px;font-size:.82rem;color:var(--muted)}
+.trust-item strong{color:var(--white)}
+.sec{padding:80px 5%}
+.sec-tag{color:var(--green);font-size:.75rem;font-weight:700;text-transform:uppercase;letter-spacing:2px;margin-bottom:10px}
+.sec-title{font-size:clamp(1.7rem,3.5vw,2.7rem);font-weight:800;letter-spacing:-.8px;margin-bottom:44px;max-width:560px}
+.cat-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px}
+.cat-card{background:var(--gray2);border:1px solid rgba(255,255,255,.07);border-radius:16px;padding:26px 18px;text-align:center;cursor:pointer;transition:all .22s}
+.cat-card:hover{border-color:var(--green);transform:translateY(-4px);background:rgba(0,200,83,.08)}
+.cat-icon{font-size:1.9rem;margin-bottom:9px}
+.cat-name{font-family:'Syne',sans-serif;font-weight:700;font-size:.85rem}
+.listings-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px}
+.listing-card{background:var(--gray2);border:1px solid rgba(255,255,255,.07);border-radius:18px;overflow:hidden;cursor:pointer;transition:all .22s}
+.listing-card:hover{transform:translateY(-5px);box-shadow:0 18px 40px rgba(0,0,0,.5)}
+.lcard-img{width:100%;height:170px;display:flex;align-items:center;justify-content:center;font-size:3.8rem;background:var(--gray3)}
+.lcard-body{padding:16px}
+.lcard-tag{display:inline-block;background:rgba(0,200,83,.12);color:var(--green);font-size:.68rem;font-weight:700;text-transform:uppercase;padding:3px 10px;border-radius:100px;margin-bottom:7px}
+.lcard-title{font-family:'Syne',sans-serif;font-weight:700;font-size:.95rem;margin-bottom:5px}
+.lcard-loc{font-size:.78rem;color:var(--muted);margin-bottom:12px}
+.lcard-foot{display:flex;align-items:center;justify-content:space-between}
+.lcard-price{font-family:'Syne',sans-serif;font-weight:800;font-size:1.05rem;color:var(--green)}
+.lcard-seller{font-size:.72rem;color:var(--muted)}
+.empty-state{text-align:center;padding:60px 20px;color:var(--muted)}
+.empty-state p{font-size:1rem;margin-top:12px}
+.pricing-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px}
+.plan{background:var(--gray2);border:1px solid rgba(255,255,255,.07);border-radius:20px;padding:34px 26px;transition:all .2s}
+.plan:hover{transform:translateY(-4px)}
+.plan.pop{border-color:var(--green);background:linear-gradient(150deg,rgba(0,200,83,.1),rgba(0,200,83,.03));position:relative}
+.pop-badge{position:absolute;top:-13px;left:50%;transform:translateX(-50%);background:var(--green);color:var(--black);font-family:'Syne',sans-serif;font-weight:700;font-size:.72rem;padding:4px 16px;border-radius:100px;white-space:nowrap}
+.plan-label{font-size:.78rem;color:var(--muted);text-transform:uppercase;letter-spacing:1.2px;margin-bottom:6px}
+.plan-price{font-family:'Syne',sans-serif;font-size:2.3rem;font-weight:800;margin-bottom:4px}
+.plan-price small{font-size:.95rem;font-weight:400;color:var(--muted)}
+.plan-desc{font-size:.83rem;color:var(--muted);margin-bottom:22px}
+.plan-feats{list-style:none;margin-bottom:26px}
+.plan-feats li{font-size:.88rem;padding:8px 0;border-bottom:1px solid rgba(255,255,255,.05);display:flex;gap:9px}
+.plan-feats li::before{content:"✓";color:var(--green);font-weight:700;flex-shrink:0}
+.plan-btn{width:100%;padding:13px;border-radius:100px;border:none;cursor:pointer;font-family:'Syne',sans-serif;font-weight:700;font-size:.92rem;transition:all .15s}
+.pb-outline{background:transparent;color:var(--white);border:1px solid rgba(255,255,255,.2)}
+.pb-green{background:var(--green);color:var(--black)}
+.pb-green:hover{background:var(--green-dark)}
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.85);z-index:500;display:none;align-items:center;justify-content:center;padding:20px;overflow-y:auto}
+.modal-overlay.open{display:flex}
+.modal{background:var(--gray);border:1px solid rgba(255,255,255,.1);border-radius:20px;padding:36px;width:100%;max-width:440px;position:relative;margin:auto}
+.modal h2{font-size:1.5rem;font-weight:800;margin-bottom:6px}
+.modal p.sub{color:var(--muted);font-size:.88rem;margin-bottom:24px}
+.modal-close{position:absolute;top:16px;right:16px;background:transparent;border:none;color:var(--muted);font-size:1.4rem;cursor:pointer}
+.form-group{margin-bottom:16px}
+.form-group label{display:block;font-size:.82rem;font-weight:600;margin-bottom:6px;color:#ccc}
+.form-group input,.form-group select,.form-group textarea{width:100%;background:var(--gray2);border:1px solid rgba(255,255,255,.1);border-radius:10px;padding:12px 16px;color:var(--white);font-size:.9rem;font-family:'DM Sans',sans-serif;outline:none;transition:border-color .2s}
+.form-group input:focus,.form-group select:focus,.form-group textarea:focus{border-color:rgba(0,200,83,.5)}
+.form-group select option{background:var(--gray2)}
+.form-group textarea{resize:vertical;min-height:80px}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.form-submit{width:100%;padding:14px;background:var(--green);color:var(--black);border:none;border-radius:100px;font-family:'Syne',sans-serif;font-weight:700;font-size:1rem;cursor:pointer;transition:all .2s;margin-top:8px}
+.form-submit:hover{background:var(--green-dark)}
+.form-submit:disabled{opacity:.6;cursor:not-allowed}
+.form-switch{text-align:center;margin-top:16px;font-size:.85rem;color:var(--muted)}
+.form-switch a{color:var(--green);cursor:pointer}
+.alert{padding:12px 16px;border-radius:10px;font-size:.85rem;margin-bottom:16px}
+.alert-error{background:rgba(255,82,82,.15);color:var(--red);border:1px solid rgba(255,82,82,.3)}
+.alert-success{background:rgba(0,200,83,.15);color:var(--green);border:1px solid rgba(0,200,83,.3)}
+.dashboard{padding:80px 5% 60px}
+.dash-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:40px;flex-wrap:wrap;gap:16px}
+.plan-badge{display:inline-flex;align-items:center;background:rgba(0,200,83,.12);color:var(--green);font-size:.78rem;font-weight:700;padding:5px 14px;border-radius:100px;text-transform:uppercase}
+.my-listings-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px;margin-top:24px}
+.my-listing-card{background:var(--gray2);border:1px solid rgba(255,255,255,.07);border-radius:16px;padding:20px}
+.my-listing-card h4{font-size:.95rem;font-weight:700;margin-bottom:6px}
+.my-listing-card .price{color:var(--green);font-weight:700;font-size:1rem;margin-bottom:8px}
+.my-listing-card .meta{font-size:.78rem;color:var(--muted)}
+.delete-btn{background:rgba(255,82,82,.15);color:var(--red);border:none;padding:6px 14px;border-radius:100px;font-size:.78rem;font-weight:600;cursor:pointer;margin-top:12px;transition:all .2s}
+.delete-btn:hover{background:rgba(255,82,82,.3)}
+footer{background:var(--gray);padding:50px 5% 26px}
+.footer-top{display:flex;justify-content:space-between;flex-wrap:wrap;gap:40px;padding-bottom:40px;border-bottom:1px solid rgba(255,255,255,.07)}
+.footer-brand p{color:var(--muted);font-size:.87rem;max-width:230px;margin-top:10px;line-height:1.65}
+.footer-col h5{font-family:'Syne',sans-serif;font-weight:700;margin-bottom:16px}
+.footer-col ul{list-style:none;display:flex;flex-direction:column;gap:10px}
+.footer-col ul li{color:var(--muted);font-size:.87rem;cursor:pointer;transition:color .2s}
+.footer-col ul li:hover{color:var(--white)}
+.footer-bottom{display:flex;justify-content:space-between;align-items:center;padding-top:22px;flex-wrap:wrap;gap:10px}
+.footer-bottom p{color:var(--muted);font-size:.78rem}
+.loader{display:inline-block;width:18px;height:18px;border:2px solid rgba(0,0,0,.3);border-top-color:var(--black);border-radius:50%;animation:spin .7s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media(max-width:720px){.nav-links{display:none}.hamburger{display:flex}.hero-stats{gap:24px}.form-row{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<div class="announce-bar">🎉 Post your first ad FREE — Join thousands of Nigerian sellers today!</div>
+
+<nav>
+  <div class="logo" onclick="showHome()" style="cursor:pointer">Sellit<span>NG</span></div>
+  <div class="nav-links">
+    <a onclick="showListings()">Browse</a>
+    <a onclick="scrollToSection('pricing')">Pricing</a>
+    <a onclick="scrollToSection('how')">How it works</a>
+  </div>
+  <div class="nav-right" id="navRight">
+    <button class="btn btn-outline" onclick="openModal('loginModal')">Log in</button>
+    <button class="btn btn-green" onclick="openModal('registerModal')">Post an Ad</button>
+  </div>
+  <div class="hamburger" onclick="toggleMobileMenu()">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<div class="mobile-menu" id="mobileMenu">
+  <a onclick="showListings();toggleMobileMenu()">Browse Listings</a>
+  <a onclick="scrollToSection('pricing');toggleMobileMenu()">Pricing</a>
+  <a onclick="openModal('loginModal');toggleMobileMenu()">Log in</a>
+  <a onclick="openModal('registerModal');toggleMobileMenu()" style="color:var(--green);font-weight:700">Post an Ad — Free ✓</a>
+</div>
+
+<div id="homePage" class="page active">
+  <section class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-badge"><span class="badge-dot"></span> Nigeria's fastest growing marketplace</div>
+    <h1>Buy. Sell.<br><em>Connect.</em><br>All in one place.</h1>
+    <p class="hero-sub">SellitNG is where Nigerians come to buy and sell anything — skincare, electronics, fashion and more.</p>
+    <div class="search-row">
+      <input type="text" id="heroSearch" placeholder="Search listings — iPhone, skincare, Ankara…" onkeydown="if(event.key==='Enter')doSearch()" />
+      <button onclick="doSearch()">Search</button>
+    </div>
+    <div class="hero-btns">
+      <button class="btn btn-green" style="font-size:1rem;padding:13px 28px" onclick="openModal('registerModal')">Post Your Ad — It's Free</button>
+      <button class="btn btn-outline" style="font-size:1rem;padding:13px 28px" onclick="showListings()">Browse Listings →</button>
+    </div>
+    <div class="hero-stats">
+      <div><div class="stat-num" id="totalListings">...</div><div class="stat-label">Active Listings</div></div>
+      <div><div class="stat-num">36</div><div class="stat-label">States Covered</div></div>
+      <div><div class="stat-num">Free</div><div class="stat-label">To Get Started</div></div>
+    </div>
+  </section>
+
+  <div class="trust-bar">
+    <div class="trust-item"><span>🔒</span><strong>Secure</strong> Platform</div>
+    <div class="trust-item"><span>✅</span><strong>Verified</strong> Sellers</div>
+    <div class="trust-item"><span>🇳🇬</span><strong>Nigerian</strong> Owned</div>
+    <div class="trust-item"><span>💬</span><strong>24/7</strong> Support</div>
+    <div class="trust-item"><span>🛡️</span><strong>Buyer</strong> Protection</div>
+  </div>
+
+  <section class="sec">
+    <div class="sec-tag">Browse by Category</div>
+    <h2 class="sec-title">What are you looking for?</h2>
+    <div class="cat-grid">
+      <div class="cat-card" onclick="filterByCategory('skincare-beauty')"><div class="cat-icon">💄</div><div class="cat-name">Skincare & Beauty</div></div>
+      <div class="cat-card" onclick="filterByCategory('electronics')"><div class="cat-icon">📱</div><div class="cat-name">Electronics</div></div>
+      <div class="cat-card" onclick="filterByCategory('fashion')"><div class="cat-icon">👗</div><div class="cat-name">Fashion</div></div>
+      <div class="cat-card" onclick="filterByCategory('home-living')"><div class="cat-icon">🏠</div><div class="cat-name">Home & Living</div></div>
+      <div class="cat-card" onclick="filterByCategory('vehicles')"><div class="cat-icon">🚗</div><div class="cat-name">Vehicles</div></div>
+      <div class="cat-card" onclick="filterByCategory('food-drinks')"><div class="cat-icon">🍔</div><div class="cat-name">Food & Drinks</div></div>
+      <div class="cat-card" onclick="filterByCategory('education')"><div class="cat-icon">📚</div><div class="cat-name">Education</div></div>
+      <div class="cat-card" onclick="filterByCategory('services')"><div class="cat-icon">🛠️</div><div class="cat-name">Services</div></div>
+    </div>
+  </section>
+
+  <section class="sec" style="background:var(--gray)">
+    <div class="sec-tag">Live Now</div>
+    <h2 class="sec-title">Latest listings</h2>
+    <div class="listings-grid" id="homeListings">
+      <div class="empty-state" style="grid-column:1/-1"><div style="font-size:2rem">🔄</div><p>Loading listings...</p></div>
+    </div>
+    <div style="text-align:center;margin-top:36px">
+      <button class="btn btn-outline" style="padding:12px 32px;font-size:.95rem" onclick="showListings()">View All Listings →</button>
+    </div>
+  </section>
+
+  <section class="sec" id="how">
+    <div style="background:var(--gray);border-radius:26px;padding:60px 5%">
+      <div class="sec-tag">Simple Process</div>
+      <h2 class="sec-title">How SellitNG works</h2>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:36px;margin-top:44px">
+        <div><div style="font-family:Syne,sans-serif;font-size:3rem;font-weight:800;color:rgba(0,200,83,.15);margin-bottom:14px">01</div><h4 style="margin-bottom:7px">Create free account</h4><p style="font-size:.87rem;color:var(--muted);line-height:1.65">Sign up in seconds with your phone or email.</p></div>
+        <div><div style="font-family:Syne,sans-serif;font-size:3rem;font-weight:800;color:rgba(0,200,83,.15);margin-bottom:14px">02</div><h4 style="margin-bottom:7px">Post your product</h4><p style="font-size:.87rem;color:var(--muted);line-height:1.65">Add details, set price, pick category. Goes live instantly.</p></div>
+        <div><div style="font-family:Syne,sans-serif;font-size:3rem;font-weight:800;color:rgba(0,200,83,.15);margin-bottom:14px">03</div><h4 style="margin-bottom:7px">Buyers contact you</h4><p style="font-size:.87rem;color:var(--muted);line-height:1.65">Thousands of buyers browse SellitNG daily.</p></div>
+        <div><div style="font-family:Syne,sans-serif;font-size:3rem;font-weight:800;color:rgba(0,200,83,.15);margin-bottom:14px">04</div><h4 style="margin-bottom:7px">Get paid</h4><p style="font-size:.87rem;color:var(--muted);line-height:1.65">Collect via transfer, cash or Paystack. Simple!</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="pricing">
+    <div class="sec-tag">Pricing</div>
+    <h2 class="sec-title">Promote your listings</h2>
+    <div class="pricing-grid">
+      <div class="plan"><div class="plan-label">Basic</div><div class="plan-price">Free <small>/ always</small></div><div class="plan-desc">Perfect for first-time sellers.</div><ul class="plan-feats"><li>1 active listing</li><li>Standard visibility</li><li>Basic profile</li><li>Buyer chat</li></ul><button class="plan-btn pb-outline" onclick="openModal('registerModal')">Start for Free</button></div>
+      <div class="plan pop"><div class="pop-badge">Most Popular</div><div class="plan-label">Seller Pro</div><div class="plan-price">₦2,500 <small>/ month</small></div><div class="plan-desc">For serious sellers wanting maximum reach.</div><ul class="plan-feats"><li>10 active listings</li><li>Priority placement</li><li>Verified seller badge</li><li>Homepage featured</li><li>Analytics</li></ul><button class="plan-btn pb-green" onclick="openModal('registerModal')">Go Pro</button></div>
+      <div class="plan"><div class="plan-label">Business</div><div class="plan-price">₦7,000 <small>/ month</small></div><div class="plan-desc">For brands with large inventory.</div><ul class="plan-feats"><li>Unlimited listings</li><li>Top placement</li><li>Dedicated store page</li><li>Social media boost</li><li>Priority support</li></ul><button class="plan-btn pb-outline" onclick="openModal('registerModal')">Go Business</button></div>
+    </div>
+  </section>
+
+  <div style="margin:0 5% 60px;background:linear-gradient(135deg,rgba(0,200,83,.16),rgba(0,200,83,.04));border:1px solid rgba(0,200,83,.28);border-radius:24px;padding:58px 5%;text-align:center">
+    <h2 style="font-size:clamp(1.7rem,3.5vw,2.6rem);font-weight:800;letter-spacing:-.8px;margin-bottom:14px">Ready to start selling?</h2>
+    <p style="color:var(--muted);margin-bottom:32px">Join thousands of Nigerians already making money. Free to start!</p>
+    <button class="btn btn-green" style="font-size:1rem;padding:14px 34px" onclick="openModal('registerModal')">Post Your First Ad — Free ✓</button>
+  </div>
+
+  <footer>
+    <div class="footer-top">
+      <div class="footer-brand"><div class="logo">Sellit<span style="color:var(--green)">NG</span></div><p>Nigeria's trusted marketplace for buying and selling anything, anywhere.</p></div>
+      <div class="footer-col"><h5>Marketplace</h5><ul><li onclick="showListings()">Browse Listings</li><li onclick="openModal('registerModal')">Post an Ad</li></ul></div>
+      <div class="footer-col"><h5>Account</h5><ul><li onclick="openModal('loginModal')">Log In</li><li onclick="openModal('registerModal')">Register</li></ul></div>
+      <div class="footer-col"><h5>Company</h5><ul><li>About SellitNG</li><li>Contact Us</li><li>Privacy Policy</li><li>Terms of Use</li></ul></div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 SellitNG. All rights reserved. Made with ❤️ for Nigeria 🇳🇬</p>
+      <p>🔒 SSL Secured | ✅ Verified Platform</p>
+    </div>
+  </footer>
+</div>
+
+<div id="listingsPage" class="page">
+  <div class="sec">
+    <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px;margin-bottom:32px">
+      <div><div class="sec-tag">Marketplace</div><h2 style="font-size:2rem;font-weight:800" id="listingsTitle">All Listings</h2></div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap">
+        <select id="categoryFilter" onchange="loadListings()" style="background:var(--gray2);border:1px solid rgba(255,255,255,.1);color:var(--white);padding:9px 16px;border-radius:100px;font-family:'DM Sans',sans-serif;outline:none">
+          <option value="">All Categories</option>
+          <option value="skincare-beauty">Skincare & Beauty</option>
+          <option value="electronics">Electronics</option>
+          <option value="fashion">Fashion</option>
+          <option value="home-living">Home & Living</option>
+          <option value="vehicles">Vehicles</option>
+          <option value="food-drinks">Food & Drinks</option>
+          <option value="education">Education</option>
+          <option value="services">Services</option>
+        </select>
+        <button class="btn btn-green" onclick="openModal('postModal')">+ Post Ad</button>
+        <button class="btn btn-outline" onclick="showHome()">← Home</button>
+      </div>
+    </div>
+    <div class="listings-grid" id="allListings"><div class="empty-state" style="grid-column:1/-1"><div style="font-size:2rem">🔄</div><p>Loading...</p></div></div>
+  </div>
+</div>
+
+<div id="dashboardPage" class="page">
+  <div class="dashboard">
+    <div class="dash-header">
+      <div><h2>My Dashboard</h2><p style="color:var(--muted);margin-top:4px" id="dashWelcome">Welcome back!</p></div>
+      <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+        <span class="plan-badge" id="dashPlan">Free Plan</span>
+        <button class="btn btn-green" onclick="openModal('postModal')">+ Post New Ad</button>
+        <button class="btn btn-outline" onclick="showHome()">← Home</button>
+        <button class="btn btn-outline" onclick="logout()">Log out</button>
+      </div>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:16px;margin-bottom:40px">
+      <div style="background:var(--gray2);border:1px solid rgba(255,255,255,.07);border-radius:16px;padding:24px"><div style="font-size:1.8rem;font-weight:800;font-family:'Syne',sans-serif" id="myListingCount">0</div><div style="font-size:.78rem;color:var(--muted);margin-top:4px">My Listings</div></div>
+      <div style="background:var(--gray2);border:1px solid rgba(255,255,255,.07);border-radius:16px;padding:24px"><div style="font-size:1.8rem;font-weight:800;font-family:'Syne',sans-serif" id="myMaxListings">1</div><div style="font-size:.78rem;color:var(--muted);margin-top:4px">Max Allowed</div></div>
+      <div style="background:var(--gray2);border:1px solid rgba(255,255,255,.07);border-radius:16px;padding:24px;cursor:pointer" onclick="scrollToSection('pricing')"><div style="font-size:1.8rem;font-weight:800;font-family:'Syne',sans-serif;color:var(--green)">↑</div><div style="font-size:.78rem;color:var(--muted);margin-top:4px">Upgrade Plan</div></div>
+    </div>
+    <h3 style="font-size:1.2rem;font-weight:700;margin-bottom:20px">My Listings</h3>
+    <div class="my-listings-grid" id="myListings"><div class="empty-state"><div style="font-size:2rem">📭</div><p>No listings yet.</p></div></div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="loginModal">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('loginModal')">×</button>
+    <h2>Welcome back</h2>
+    <p class="sub">Log in to your SellitNG account</p>
+    <div id="loginAlert"></div>
+    <div class="form-group"><label>Email</label><input type="email" id="loginEmail" placeholder="your@email.com" /></div>
+    <div class="form-group"><label>Password</label><input type="password" id="loginPassword" placeholder="Your password" onkeydown="if(event.key==='Enter')login()" /></div>
+    <button class="form-submit" id="loginBtn" onclick="login()">Log In</button>
+    <div class="form-switch">Don't have an account? <a onclick="switchModal('loginModal','registerModal')">Register free →</a></div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="registerModal">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('registerModal')">×</button>
+    <h2>Create account</h2>
+    <p class="sub">Join SellitNG — completely free</p>
+    <div id="registerAlert"></div>
+    <div class="form-row">
+      <div class="form-group"><label>Full Name</label><input type="text" id="regName" placeholder="Your full name" /></div>
+      <div class="form-group"><label>Phone</label><input type="tel" id="regPhone" placeholder="080XXXXXXXX" /></div>
+    </div>
+    <div class="form-group"><label>Email</label><input type="email" id="regEmail" placeholder="your@email.com" /></div>
+    <div class="form-group"><label>Password</label><input type="password" id="regPassword" placeholder="Min 6 characters" /></div>
+    <div class="form-group"><label>State</label>
+      <select id="regState">
+        <option value="">Select state</option>
+        <option>Lagos</option><option>Abuja (FCT)</option><option>Kano</option><option>Rivers</option>
+        <option>Oyo</option><option>Kaduna</option><option>Enugu</option><option>Delta</option>
+        <option>Anambra</option><option>Imo</option><option>Ogun</option><option>Edo</option>
+        <option>Kwara</option><option>Benue</option><option>Plateau</option><option>Niger</option>
+        <option>Kebbi</option><option>Sokoto</option><option>Katsina</option><option>Jigawa</option>
+        <option>Bauchi</option><option>Gombe</option><option>Yobe</option><option>Borno</option>
+        <option>Adamawa</option><option>Taraba</option><option>Ebonyi</option><option>Cross River</option>
+        <option>Akwa Ibom</option><option>Bayelsa</option><option>Ondo</option><option>Ekiti</option><option>Osun</option>
+      </select>
+    </div>
+    <button class="form-submit" id="registerBtn" onclick="register()">Create Free Account</button>
+    <div class="form-switch">Already have an account? <a onclick="switchModal('registerModal','loginModal')">Log in →</a></div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="postModal">
+  <div class="modal" style="max-width:520px">
+    <button class="modal-close" onclick="closeModal('postModal')">×</button>
+    <h2>Post a listing</h2>
+    <p class="sub">Fill in your product details below</p>
+    <div id="postAlert"></div>
+    <div class="form-group"><label>Title *</label><input type="text" id="postTitle" placeholder="e.g. iPhone 13 Pro Max 256GB" /></div>
+    <div class="form-row">
+      <div class="form-group"><label>Price (₦) *</label><input type="number" id="postPrice" placeholder="e.g. 85000" /></div>
+      <div class="form-group"><label>Category *</label>
+        <select id="postCategory">
+          <option value="">Select</option>
+          <option value="skincare-beauty">Skincare & Beauty</option>
+          <option value="electronics">Electronics</option>
+          <option value="fashion">Fashion</option>
+          <option value="home-living">Home & Living</option>
+          <option value="vehicles">Vehicles</option>
+          <option value="food-drinks">Food & Drinks</option>
+          <option value="education">Education</option>
+          <option value="services">Services</option>
+          <option value="other">Other</option>
+        </select>
+      </div>
+    </div>
+    <div class="form-row">
+      <div class="form-group"><label>State *</label><input type="text" id="postState" placeholder="e.g. Lagos" /></div>
+      <div class="form-group"><label>City</label><input type="text" id="postCity" placeholder="e.g. Ikeja" /></div>
+    </div>
+    <div class="form-group"><label>Condition</label>
+      <select id="postCondition"><option value="new">New</option><option value="used">Used</option><option value="refurbished">Refurbished</option></select>
+    </div>
+    <div class="form-group"><label>Description *</label><textarea id="postDescription" placeholder="Describe your product in detail..."></textarea></div>
+    <button class="form-submit" id="postBtn" onclick="postListing()">Post Listing</button>
+  </div>
+</div>
+
+<script>
+const API='https://sellitng-backend-production.up.railway.app/api';
+const catEmojis={'skincare-beauty':'💄','electronics':'📱','fashion':'👗','home-living':'🏠','vehicles':'🚗','food-drinks':'🍔','education':'📚','services':'🛠️','other':'📦'};
+let currentUser=null,token=localStorage.getItem('sellitng_token');
+async function init(){if(token){try{const r=await fetch(`${API}/auth/me`,{headers:{Authorization:`Bearer ${token}`}});const d=await r.json();if(d.success){currentUser=d.data.user;updateNav();}else{token=null;localStorage.removeItem('sellitng_token');}}catch(e){}}loadHomeListings();}
+function updateNav(){const el=document.getElementById('navRight');if(currentUser){el.innerHTML=`<span style="font-size:.85rem;color:var(--muted)">Hi, ${currentUser.name.split(' ')[0]}!</span><button class="btn btn-green" onclick="showDashboard()">Dashboard</button>`;}else{el.innerHTML=`<button class="btn btn-outline" onclick="openModal('loginModal')">Log in</button><button class="btn btn-green" onclick="openModal('registerModal')">Post an Ad</button>`;}}
+function showPage(id){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));document.getElementById(id).classList.add('active');window.scrollTo(0,0);}
+function showHome(){showPage('homePage');}
+function showListings(){showPage('listingsPage');loadListings();}
+function showDashboard(){showPage('dashboardPage');loadDashboard();}
+function scrollToSection(id){showHome();setTimeout(()=>{const el=document.getElementById(id);if(el)el.scrollIntoView({behavior:'smooth'});},100);}
+function toggleMobileMenu(){document.getElementById('mobileMenu').classList.toggle('open');}
+function openModal(id){if(id==='postModal'&&!currentUser){openModal('loginModal');return;}document.getElementById(id).classList.add('open');}
+function closeModal(id){document.getElementById(id).classList.remove('open');}
+function switchModal(f,t){closeModal(f);openModal(t);}
+document.querySelectorAll('.modal-overlay').forEach(o=>o.addEventListener('click',e=>{if(e.target===o)o.classList.remove('open');}));
+function showAlert(id,msg,type='error'){document.getElementById(id).innerHTML=`<div class="alert alert-${type}">${msg}</div>`;}
+async function register(){const btn=document.getElementById('registerBtn');const name=document.getElementById('regName').value.trim();const phone=document.getElementById('regPhone').value.trim();const email=document.getElementById('regEmail').value.trim();const password=document.getElementById('regPassword').value;const state=document.getElementById('regState').value;if(!name||!phone||!email||!password){showAlert('registerAlert','Please fill all required fields.');return;}btn.disabled=true;btn.innerHTML='<span class="loader"></span>';try{const res=await fetch(`${API}/auth/register`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name,phone,email,password,state})});const data=await res.json();if(data.success){token=data.token;localStorage.setItem('sellitng_token',token);currentUser=data.data.user;updateNav();closeModal('registerModal');showDashboard();}else{showAlert('registerAlert',data.message||'Registration failed.');}}catch(e){showAlert('registerAlert','Network error. Please try again.');}btn.disabled=false;btn.innerHTML='Create Free Account';}
+async function login(){const btn=document.getElementById('loginBtn');const email=document.getElementById('loginEmail').value.trim();const password=document.getElementById('loginPassword').value;if(!email||!password){showAlert('loginAlert','Please enter email and password.');return;}btn.disabled=true;btn.innerHTML='<span class="loader"></span>';try{const res=await fetch(`${API}/auth/login`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email,password})});const data=await res.json();if(data.success){token=data.token;localStorage.setItem('sellitng_token',token);currentUser=data.data.user;updateNav();closeModal('loginModal');showDashboard();}else{showAlert('loginAlert',data.message||'Login failed.');}}catch(e){showAlert('loginAlert','Network error. Please try again.');}btn.disabled=false;btn.innerHTML='Log In';}
+function logout(){token=null;currentUser=null;localStorage.removeItem('sellitng_token');updateNav();showHome();}
+function renderCard(l){const emoji=catEmojis[l.category]||'📦';const price=Number(l.price).toLocaleString('en-NG');const seller=l.seller?.name||'Anonymous';const loc=[l.city,l.state].filter(Boolean).join(', ');return `<div class="listing-card"><div class="lcard-img">${emoji}</div><div class="lcard-body"><div class="lcard-tag">${(l.category||'other').replace('-',' ')}</div><div class="lcard-title">${l.title}</div><div class="lcard-loc">📍 ${loc||'Nigeria'}</div><div class="lcard-foot"><div class="lcard-price">₦${price}</div><div class="lcard-seller">by ${seller}</div></div></div></div>`;}
+async function loadHomeListings(){try{const res=await fetch(`${API}/listings?limit=8`);const data=await res.json();const el=document.getElementById('homeListings');const total=document.getElementById('totalListings');if(data.success&&data.data.listings.length>0){total.textContent=data.total+'+';el.innerHTML=data.data.listings.map(renderCard).join('');}else{total.textContent='0';el.innerHTML=`<div class="empty-state" style="grid-column:1/-1"><div style="font-size:2rem">🛍️</div><p>No listings yet. <a onclick="openModal('registerModal')" style="color:var(--green);cursor:pointer">Be the first to post!</a></p></div>`;}}catch(e){document.getElementById('homeListings').innerHTML=`<div class="empty-state" style="grid-column:1/-1"><p>Could not load listings.</p></div>`;}}
+async function loadListings(){const cat=document.getElementById('categoryFilter')?.value||'';const el=document.getElementById('allListings');el.innerHTML=`<div class="empty-state" style="grid-column:1/-1"><div style="font-size:2rem">🔄</div><p>Loading...</p></div>`;try{let url=`${API}/listings?limit=50`;if(cat)url+=`&category=${cat}`;const res=await fetch(url);const data=await res.json();if(data.success&&data.data.listings.length>0){el.innerHTML=data.data.listings.map(renderCard).join('');document.getElementById('listingsTitle').textContent=cat?cat.replace('-',' ').replace(/\b\w/g,l=>l.toUpperCase()):'All Listings';}else{el.innerHTML=`<div class="empty-state" style="grid-column:1/-1"><div style="font-size:2rem">🛍️</div><p>No listings found.</p></div>`;}}catch(e){el.innerHTML=`<div class="empty-state" style="grid-column:1/-1"><p>Could not load listings.</p></div>`;}}
+function filterByCategory(cat){showPage('listingsPage');const f=document.getElementById('categoryFilter');if(f)f.value=cat;loadListings();}
+function doSearch(){const q=document.getElementById('heroSearch').value.trim();if(!q)return;showPage('listingsPage');searchListings(q);}
+async function searchListings(q){const el=document.getElementById('allListings');el.innerHTML=`<div class="empty-state" style="grid-column:1/-1"><div style="font-size:2rem">🔄</div><p>Searching...</p></div>`;try{const res=await fetch(`${API}/listings?search=${encodeURIComponent(q)}&limit=50`);const data=await res.json();el.innerHTML=(data.success&&data.data.listings.length>0)?data.data.listings.map(renderCard).join(''):`<div class="empty-state" style="grid-column:1/-1"><p>No results for "${q}"</p></div>`;}catch(e){}}
+async function postListing(){if(!currentUser){closeModal('postModal');openModal('loginModal');return;}const btn=document.getElementById('postBtn');const title=document.getElementById('postTitle').value.trim();const price=document.getElementById('postPrice').value;const category=document.getElementById('postCategory').value;const state=document.getElementById('postState').value.trim();const city=document.getElementById('postCity').value.trim();const condition=document.getElementById('postCondition').value;const description=document.getElementById('postDescription').value.trim();if(!title||!price||!category||!state||!description){showAlert('postAlert','Please fill all required fields.');return;}btn.disabled=true;btn.innerHTML='<span class="loader"></span>';try{const res=await fetch(`${API}/listings`,{method:'POST',headers:{'Content-Type':'application/json',Authorization:`Bearer ${token}`},body:JSON.stringify({title,price:Number(price),category,state,city,condition,description})});const data=await res.json();if(data.success){showAlert('postAlert','🎉 Listing posted successfully!','success');setTimeout(()=>{closeModal('postModal');document.getElementById('postAlert').innerHTML='';['postTitle','postPrice','postState','postCity','postDescription'].forEach(i=>document.getElementById(i).value='');loadHomeListings();showDashboard();},1500);}else{showAlert('postAlert',data.message||'Failed to post.');}}catch(e){showAlert('postAlert','Network error. Please try again.');}btn.disabled=false;btn.innerHTML='Post Listing';}
+async function loadDashboard(){if(!currentUser)return;document.getElementById('dashWelcome').textContent=`Welcome back, ${currentUser.name}!`;document.getElementById('dashPlan').textContent=(currentUser.subscription?.plan||'free').charAt(0).toUpperCase()+(currentUser.subscription?.plan||'free').slice(1)+' Plan';const max=currentUser.subscription?.maxListings;document.getElementById('myMaxListings').textContent=(max===Infinity||max>100)?'∞':(max||1);try{const res=await fetch(`${API}/listings/my`,{headers:{Authorization:`Bearer ${token}`}});const data=await res.json();const el=document.getElementById('myListings');document.getElementById('myListingCount').textContent=data.count||0;if(data.success&&data.data.listings.length>0){el.innerHTML=data.data.listings.map(l=>`<div class="my-listing-card"><div class="lcard-tag">${(l.category||'other').replace('-',' ')}</div><h4>${l.title}</h4><div class="price">₦${Number(l.price).toLocaleString('en-NG')}</div><div class="meta">📍 ${l.state} · ${l.views||0} views · ${new Date(l.createdAt).toLocaleDateString()}</div><button class="delete-btn" onclick="deleteListing('${l._id}')">🗑 Delete</button></div>`).join('');}else{el.innerHTML=`<div class="empty-state"><div style="font-size:2rem">📭</div><p>No listings yet. <a onclick="openModal('postModal')" style="color:var(--green);cursor:pointer">Post your first ad!</a></p></div>`;}}catch(e){}}
+async function deleteListing(id){if(!confirm('Delete this listing?'))return;try{const res=await fetch(`${API}/listings/${id}`,{method:'DELETE',headers:{Authorization:`Bearer ${token}`}});const data=await res.json();if(data.success)loadDashboard();}catch(e){}}
+init();
+</script>
+</body>
+  </html>
